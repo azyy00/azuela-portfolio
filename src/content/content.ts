@@ -193,6 +193,30 @@ export const skills = {
   ],
 }
 
+/**
+ * Video editing service and its sample reel. Each clip is a before/after of a
+ * real edit; `id` matches the files in src/assets/edits (.mp4 + .jpg poster).
+ */
+export const services = {
+  heading: 'Services',
+  note: 'Short-form edits that turn raw talking-head footage into scroll-stopping content: captions, motion graphics, 3D and sound, cut for Reels, TikTok and Shorts.',
+  offers: [
+    { title: 'Short-form editing', body: 'Reels, TikTok and Shorts cut for retention: pacing, hooks and clean jump cuts.' },
+    { title: 'Kinetic captions & titles', body: 'Animated type that moves with the voice, from bold captions to glass titles.' },
+    { title: 'Motion graphics & 3D', body: 'Intros, UI mockups, 3D scenes and paper-collage styles that make a brand stand out.' },
+    { title: 'Sound design', body: 'Effects and music timed to every cut, so the edit feels as good as it looks.' },
+  ],
+  clips: [
+    { id: 'mikko-launch', title: 'Mikko Lucernas launch', tag: 'Brand launch' },
+    { id: 'alex-boomers', title: 'Alex, “boomers”', tag: 'Kinetic captions' },
+    { id: 'intro-yellow', title: 'Personal intro, yellow', tag: 'Titles & UGC' },
+    { id: 'intro-3d', title: 'Personal intro, 3D', tag: 'Motion graphics' },
+    { id: 'sound-design', title: 'Sound design, 3D blue', tag: 'Sound design' },
+    { id: 'glass-titles', title: 'Glass titles & stickman', tag: 'Animated titles' },
+    { id: 'paper-collage', title: 'Nexus, paper collage', tag: 'Styled edit' },
+  ],
+} as const
+
 export const experience = {
   heading: 'Experience',
   signal: 'Work history',
@@ -296,6 +320,7 @@ export const contact = {
 }
 
 export const nav = [
+  { label: 'Services', href: '#services' },
   { label: 'Work', href: '#work' },
   { label: 'Skills', href: '#skills' },
   { label: 'Experience', href: '#experience' },

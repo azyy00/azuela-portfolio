@@ -1421,6 +1421,266 @@
   text-align: right;
 }
 
+/* Services — what I offer on the left, the 3D reel of before/after edits
+   (ui/edit-reel) on the right, and a full-size player with sound. */
+.svc-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: start;
+}
+
+.svc-copy {
+  display: grid;
+  gap: 2rem;
+  justify-items: start;
+}
+
+.svc-offers {
+  display: grid;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--color-line);
+}
+
+.svc-offers li {
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr);
+  gap: 0.75rem;
+  padding-block: 1.15rem;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.svc-offers__n {
+  padding-top: 0.2rem;
+  color: var(--color-accent);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+}
+
+.svc-offers__title {
+  color: var(--color-ink);
+  font-size: clamp(1.15rem, 1.8vw, 1.45rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+.svc-offers__body {
+  margin-top: 0.35rem;
+  color: var(--color-ink-soft);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.svc-stage {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.svc-reel {
+  position: relative;
+  height: clamp(26rem, 44vw, 38rem);
+  overflow: hidden;
+  border: 1px solid var(--color-line);
+  border-radius: 1.1rem;
+  background:
+    radial-gradient(60% 55% at 50% 45%, rgb(229 72 77 / 0.14), transparent 70%),
+    var(--color-surface);
+}
+
+.edit-reel {
+  position: absolute;
+  inset: 0;
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.edit-reel:active {
+  cursor: grabbing;
+}
+
+.svc-reel__fallback {
+  position: absolute;
+  inset: 8% auto 8% 50%;
+  height: 84%;
+  translate: -50% 0;
+  border-radius: 0.9rem;
+}
+
+.svc-reel__hint {
+  position: absolute;
+  left: 50%;
+  bottom: 0.9rem;
+  translate: -50% 0;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.svc-now {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.svc-now__title {
+  margin-top: 0.2rem;
+  color: var(--color-ink);
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.svc-now__play,
+.svc-player__nav button {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.6rem 0.95rem;
+  border: 1px solid var(--color-line);
+  border-radius: 9999px;
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.svc-now__play:hover,
+.svc-player__nav button:hover {
+  border-color: rgb(229 72 77 / 0.5);
+  background: var(--color-surface-alt);
+}
+
+.svc-now__play svg,
+.svc-player__nav svg {
+  width: 0.95rem;
+  height: 0.95rem;
+}
+
+.svc-clips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.svc-clips button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.38rem 0.75rem;
+  border: 1px solid var(--color-line);
+  border-radius: 9999px;
+  background: transparent;
+  color: var(--color-ink-soft);
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+}
+
+.svc-clips button span {
+  color: var(--color-muted);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+}
+
+.svc-clips button:hover {
+  color: var(--color-ink);
+}
+
+.svc-clips button[aria-pressed='true'] {
+  border-color: var(--color-accent);
+  background: rgb(229 72 77 / 0.1);
+  color: var(--color-ink);
+}
+
+.svc-clips button[aria-pressed='true'] span {
+  color: var(--color-accent);
+}
+
+.svc-player {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: rgb(10 10 11 / 0.88);
+  backdrop-filter: blur(8px);
+}
+
+.svc-player__inner {
+  display: grid;
+  gap: 0.75rem;
+  width: min(100%, 26rem);
+  max-height: 100%;
+}
+
+.svc-player__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.svc-player__title {
+  margin-top: 0.15rem;
+  color: var(--color-ink);
+  font-weight: 600;
+}
+
+.svc-player__close {
+  display: grid;
+  width: 2.5rem;
+  height: 2.5rem;
+  place-items: center;
+  border: 1px solid var(--color-line);
+  border-radius: 9999px;
+  background: var(--color-surface);
+  color: var(--color-ink);
+  cursor: pointer;
+}
+
+.svc-player__close svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.svc-player__video {
+  width: 100%;
+  max-height: calc(100dvh - 10rem);
+  aspect-ratio: 9 / 16;
+  border-radius: 0.9rem;
+  background: #000;
+  object-fit: contain;
+}
+
+.svc-player__nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+@media (max-width: 899px) {
+  .svc-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .svc-stage {
+    order: -1;
+  }
+}
+
 /* Experience — the heading, then a pinned horizontal timeline (ui/timeline).
    The section clips instead of hiding overflow: `overflow: hidden` would make
    it a scroll container and stop the timeline's sticky pin from working. */

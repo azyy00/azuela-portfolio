@@ -26,7 +26,7 @@ export function Skills() {
     <section id="skills" className="brand-section brand-section--skills">
       <div className="brand-shell">
         <SectionHeading
-          index="02"
+          index="03"
           signal="Tooling and practice"
           heading={
             <>

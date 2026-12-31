@@ -3,6 +3,7 @@ import {
   Code2,
   House,
   Mail,
+  Sparkles,
   ArrowUpRight,
   Trophy,
   UserRound,
@@ -16,6 +17,7 @@ import { GlassButtonLink } from './ui/glass-button'
 
 const icons: Record<string, LucideIcon> = {
   '#top': House,
+  '#services': Sparkles,
   '#work': BriefcaseBusiness,
   '#skills': Code2,
   '#experience': Trophy,
@@ -24,6 +26,7 @@ const icons: Record<string, LucideIcon> = {
 }
 
 const expandableTabs: TabItem[] = [
+  { title: 'Services', icon: Sparkles },
   { title: 'Work', icon: BriefcaseBusiness },
   { title: 'Skills', icon: Code2 },
   { type: 'separator' },
@@ -34,6 +37,7 @@ const expandableTabs: TabItem[] = [
 ]
 
 const tabLinks: Array<string | null> = [
+  '#services',
   '#work',
   '#skills',
   null,

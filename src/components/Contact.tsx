@@ -12,7 +12,7 @@ export function Contact() {
   return (
     <section id="contact" className="brand-section brand-section--contact">
       <div className="brand-shell contact-shell">
-        <SectionHeading index="07" heading="Contact" signal={site.availability} note={contact.body} />
+        <SectionHeading index="08" heading="Contact" signal={site.availability} note={contact.body} />
 
         <div className="contact-layout">
           <div className="contact-copy">

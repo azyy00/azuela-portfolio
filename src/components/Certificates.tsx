@@ -40,7 +40,7 @@ export function Certificates() {
     <section id="certificates" className="brand-section brand-section--certificates">
       <div className="brand-shell">
         <SectionHeading
-          index="06"
+          index="07"
           signal="Verified learning"
           heading={
             <>

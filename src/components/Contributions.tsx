@@ -47,7 +47,7 @@ export function Contributions() {
     <section id="activity" className="brand-section brand-section--activity">
       <div className="brand-shell">
         <SectionHeading
-          index="03"
+          index="04"
           signal="Public build log"
           heading={
             <>

@@ -45,7 +45,7 @@ export function About() {
     <section id="about" className="brand-section brand-section--about">
       <div className="brand-shell">
         <SectionHeading
-          index="05"
+          index="06"
           heading="About"
           signal="Builder profile / Camarines Sur"
           note={about.summary}

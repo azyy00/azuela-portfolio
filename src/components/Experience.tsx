@@ -33,7 +33,7 @@ export function Experience() {
     <section id="experience" className="brand-section brand-section--experience">
       <div className="brand-shell xp-shell">
         <SectionHeading
-          index="04"
+          index="05"
           heading={
             <>
               Work <em className="sh-accent">Experience</em>

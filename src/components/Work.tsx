@@ -7,7 +7,7 @@ export function Work() {
     <section id="work" className="brand-section brand-section--work">
       <div className="brand-shell">
         <SectionHeading
-          index="01"
+          index="02"
           signal="Selected systems"
           heading={
             <>
