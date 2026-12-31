@@ -53,7 +53,7 @@ export function Nav() {
   return (
     <header className="site-nav">
       <a href="#top" className="site-nav__logo" aria-label={`${site.name} home`}>
-        <span data-wordmark="AZZY">AZZY</span>
+        AZZY
       </a>
 
       <nav className="site-nav__bar" aria-label="Primary navigation">

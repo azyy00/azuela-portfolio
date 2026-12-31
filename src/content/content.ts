@@ -172,7 +172,7 @@ export const projects: Project[] = [
 
 export const skills = {
   heading: 'What I work in',
-  note: 'Drawn from what is actually in my repositories, not a wish list.',
+  note: 'The tools I use every day.',
   groups: [
     {
       label: 'Interface',
@@ -199,7 +199,7 @@ export const skills = {
  */
 export const services = {
   heading: 'Services',
-  note: 'Short-form edits that turn raw talking-head footage into scroll-stopping content: captions, motion graphics, 3D and sound, cut for Reels, TikTok and Shorts.',
+  note: 'I edit short videos for Reels, TikTok and Shorts. Here are a few before-and-after samples. Tap one to watch it with sound.',
   offers: [
     { title: 'Short-form editing', body: 'Reels, TikTok and Shorts cut for retention: pacing, hooks and clean jump cuts.' },
     { title: 'Kinetic captions & titles', body: 'Animated type that moves with the voice, from bold captions to glass titles.' },
@@ -220,7 +220,7 @@ export const services = {
 export const experience = {
   heading: 'Experience',
   signal: 'Work history',
-  note: 'Roles across software, operations, and digital communication.',
+  note: 'Where I\'ve worked so far.',
   roles: [
     {
       period: 'Dec 2025 - Present',
@@ -271,7 +271,7 @@ export const github = {
  */
 export const certificates = {
   heading: 'Certifications',
-  note: 'Nine DataCamp statements of accomplishment — the groundwork behind the data, SQL, and machine-learning skills.',
+  note: 'Courses I\'ve completed on DataCamp.',
   issuer: 'DataCamp',
   items: [
     { file: 'Python Cert', title: 'Introduction to Python', length: '4 hrs', date: 'Apr 2025' },
@@ -311,7 +311,7 @@ export const testimonials = {
 
 export const contact = {
   heading: 'Get in touch',
-  body: 'If you are working on something where the interface is the product, I would like to hear about it.',
+  body: 'Have a project or a question? Send me a message and I\'ll get back to you.',
   links: [
     { label: 'Email', href: `mailto:${site.email}`, value: site.email },
     { label: 'GitHub', href: site.github, value: 'github.com/azyy00' },

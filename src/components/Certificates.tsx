@@ -40,38 +40,23 @@ export function Certificates() {
     <section id="certificates" className="brand-section brand-section--certificates">
       <div className="brand-shell">
         <SectionHeading
-          index="07"
-          signal="Verified learning"
           heading={
             <>
               Proof of <em className="sh-accent">Skill</em>
             </>
           }
           note={certificates.note}
-          aside={<span className="meta">{certificates.items.length} credentials / DataCamp</span>}
         />
 
         <TiltedGridHero
           images={reel}
           aspectRatio={CERT_ASPECT}
           tileHeight={44}
-          axis={57}
+          axis={50}
           speed={4.5}
           // Full-bleed and unframed, so the reel sits on the page background; the section clips the scrollbar overhang.
-          className="ml-[calc(50%-50vw)] h-[460px] w-screen sm:h-[720px]"
-        >
-          <div className="relative z-10 flex h-full flex-col items-center justify-between py-10 text-center sm:py-12">
-            <h3 className="text-balance px-6 text-3xl font-medium tracking-tight text-ink sm:text-5xl">
-              Every credential,
-              <br />
-              brought into <em className="sh-accent">focus.</em>
-            </h3>
-            <p className="max-w-md text-balance px-6 text-sm text-muted">
-              {certificates.items.length} statements of accomplishment from {certificates.issuer}, curving in
-              from one edge and fading round the other.
-            </p>
-          </div>
-        </TiltedGridHero>
+          className="ml-[calc(50%-50vw)] h-[380px] w-screen sm:h-[600px]"
+        />
 
         {/* The reel is decorative and pointer-free; the PDFs live here. */}
         <ul className="mt-6 grid gap-px overflow-hidden rounded-[0.65rem] border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">

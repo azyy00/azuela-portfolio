@@ -7,15 +7,12 @@ export function Work() {
     <section id="work" className="brand-section brand-section--work">
       <div className="brand-shell">
         <SectionHeading
-          index="02"
-          signal="Selected systems"
           heading={
             <>
               Real World <em className="sh-accent">Project</em>
             </>
           }
-          note="Production tools, experiments, and client work built around real local needs."
-          aside={<span className="meta">{projects.length} live case files</span>}
+          note="Websites and apps I've built for my college, local businesses and clients."
         />
 
         <ExpandableGallery projects={projects} />
