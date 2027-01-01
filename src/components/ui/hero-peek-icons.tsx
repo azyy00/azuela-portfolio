@@ -1,100 +1,62 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
-import { Environment, Lightformer, RoundedBox } from '@react-three/drei'
+import { Environment, Lightformer, RoundedBox, useTexture } from '@react-three/drei'
 import * as THREE from 'three'
-import { SVGLoader } from 'three/examples/jsm/loaders/SVGLoader.js'
-import { siReact, siTailwindcss, siTypescript } from 'simple-icons'
+
+import claudeCode from '../../assets/peek/claude-code.webp'
+import typescript from '../../assets/peek/typescript.webp'
+import javascript from '../../assets/peek/javascript.webp'
+import grok from '../../assets/peek/grok.webp'
+import chatgpt from '../../assets/peek/chatgpt.webp'
+import capcut from '../../assets/peek/capcut.webp'
+import videoApp from '../../assets/peek/video-app.webp'
 
 /**
- * Glossy 3D tech logos peeking over the portrait's shoulders. The canvas
+ * Glossy 3D app-icon tiles peeking over the portrait's shoulders. The canvas
  * covers the same box as the portrait, so positions are fractions of that
- * box (x: 0 left → 1 right, y: 0 top → 1 bottom) and stay on the shoulders at
- * any size. Each logo rises from behind the shoulder, then idles.
+ * box (x: 0 left → 1 right, y: 0 top → 1 bottom) and follow the shoulder line
+ * at any size. Each tile rises from behind the shoulder, then idles.
  */
-type Kind = 'ts' | 'react' | 'next' | 'tailwind'
-type Spot = { kind: Kind; x: number; y: number; mx: number; my: number; size: number; tilt: [number, number, number] }
+type Spot = {
+  id: string
+  src: string
+  /** The tile's body colour, matched to the icon's own background. */
+  body: string
+  x: number
+  y: number
+  size: number
+  tilt: [number, number, number]
+  /** Position on phones; tiles without one are hidden there. */
+  m?: [number, number]
+}
 
 const SPOTS: Spot[] = [
-  { kind: 'ts', x: 0.215, y: 0.665, mx: 0.335, my: 0.715, size: 0.11, tilt: [0.1, 0.45, 0.22] },
-  { kind: 'react', x: 0.3, y: 0.61, mx: 0.38, my: 0.675, size: 0.15, tilt: [0.35, 0.35, -0.1] },
-  { kind: 'next', x: 0.695, y: 0.61, mx: 0.62, my: 0.675, size: 0.125, tilt: [0.15, -0.45, -0.08] },
-  { kind: 'tailwind', x: 0.785, y: 0.665, mx: 0.665, my: 0.715, size: 0.12, tilt: [0.45, -0.35, 0.2] },
+  { id: 'js', src: javascript, body: '#ffffff', x: 0.1, y: 0.765, size: 0.09, tilt: [0.15, 0.5, 0.2] },
+  { id: 'ts', src: typescript, body: '#3178c6', x: 0.165, y: 0.72, size: 0.095, tilt: [0.1, 0.42, -0.12], m: [0.335, 0.715] },
+  { id: 'claude', src: claudeCode, body: '#000000', x: 0.232, y: 0.672, size: 0.105, tilt: [0.2, 0.35, 0.14], m: [0.385, 0.675] },
+  { id: 'grok', src: grok, body: '#ffffff', x: 0.298, y: 0.632, size: 0.09, tilt: [0.25, 0.25, -0.1] },
+  { id: 'chatgpt', src: chatgpt, body: '#ffffff', x: 0.705, y: 0.64, size: 0.095, tilt: [0.2, -0.3, 0.1], m: [0.615, 0.675] },
+  { id: 'capcut', src: capcut, body: '#eeeff8', x: 0.775, y: 0.69, size: 0.105, tilt: [0.12, -0.38, -0.14], m: [0.665, 0.715] },
+  { id: 'video', src: videoApp, body: '#000000', x: 0.85, y: 0.745, size: 0.095, tilt: [0.15, -0.48, 0.16] },
 ]
 
-const glossy = { roughness: 0.35, metalness: 0, clearcoat: 0.6, clearcoatRoughness: 0.2 }
+const DEPTH = 0.28
 
-function parse(path: string) {
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="${path}"/></svg>`
-  return new SVGLoader().parse(svg).paths.flatMap((p) => SVGLoader.createShapes(p))
-}
-
-/** Extrudes shapes drawn in the 24-unit icon box into a 1-unit, y-up geometry. */
-function extrude(shapes: THREE.Shape[], depth: number, bevel: number, center: boolean) {
-  const geo = new THREE.ExtrudeGeometry(shapes, {
-    depth,
-    bevelEnabled: bevel > 0,
-    bevelThickness: bevel,
-    bevelSize: bevel * 0.8,
-    bevelSegments: 5,
-    curveSegments: 16,
-  })
-  if (center) geo.center()
-  else geo.translate(-12, -12, 0)
-  // Flip y (SVG points down) and z together so the faces keep their winding.
-  geo.scale(1 / 24, -1 / 24, -1 / 24)
-  if (!center) {
-    geo.computeBoundingBox()
-    geo.translate(0, 0, -geo.boundingBox!.min.z)
-  }
-  geo.computeVertexNormals()
-  return geo
-}
-
-function TsLogo() {
-  // The icon is a square with the letters cut out: the holes are the letters.
-  const letters = useMemo(() => {
-    const holes = parse(siTypescript.path).flatMap((s) => s.holes.map((h) => new THREE.Shape(h.getPoints(24))))
-    return extrude(holes, 1.4, 0.3, false)
-  }, [])
+function Tile({ spot }: { spot: Spot }) {
+  const map = useTexture(spot.src)
+  map.colorSpace = THREE.SRGBColorSpace
+  map.anisotropy = 8
   return (
     <group>
-      <RoundedBox args={[1, 1, 0.3]} radius={0.16} smoothness={6}>
-        <meshPhysicalMaterial color="#3178c6" {...glossy} />
+      <RoundedBox args={[1, 1, DEPTH]} radius={0.2} smoothness={6}>
+        <meshPhysicalMaterial color={spot.body} roughness={0.3} clearcoat={0.8} clearcoatRoughness={0.15} envMapIntensity={0.5} />
       </RoundedBox>
-      <mesh geometry={letters} position={[0, 0, 0.14]}>
-        <meshPhysicalMaterial color="#ffffff" {...glossy} />
+      {/* The icon artwork sits just in front of the tile's face. */}
+      <mesh position={[0, 0, DEPTH / 2 + 0.002]}>
+        <planeGeometry args={[0.9, 0.9]} />
+        <meshBasicMaterial map={map} transparent toneMapped={false} />
       </mesh>
     </group>
-  )
-}
-
-function NextLogo() {
-  const n = useMemo(() => {
-    const s = new THREE.Shape()
-    // A geometric N: two stems joined by a diagonal.
-    s.moveTo(-0.2, -0.24).lineTo(-0.13, -0.24).lineTo(-0.13, 0.11).lineTo(0.13, -0.24).lineTo(0.2, -0.24)
-    s.lineTo(0.2, 0.24).lineTo(0.13, 0.24).lineTo(0.13, -0.11).lineTo(-0.13, 0.24).lineTo(-0.2, 0.24).lineTo(-0.2, -0.24)
-    return new THREE.ExtrudeGeometry(s, { depth: 0.05, bevelEnabled: true, bevelThickness: 0.012, bevelSize: 0.01, bevelSegments: 3 })
-  }, [])
-  return (
-    <group>
-      <mesh rotation={[Math.PI / 2, 0, 0]}>
-        <cylinderGeometry args={[0.5, 0.5, 0.26, 64]} />
-        <meshPhysicalMaterial color="#0a0a0a" {...glossy} envMapIntensity={0.25} />
-      </mesh>
-      <mesh geometry={n} position={[0, 0, 0.125]}>
-        <meshPhysicalMaterial color="#ffffff" {...glossy} />
-      </mesh>
-    </group>
-  )
-}
-
-function ShapeLogo({ path, color }: { path: string; color: string }) {
-  const geo = useMemo(() => extrude(parse(path), 3.2, 0.9, true), [path])
-  return (
-    <mesh geometry={geo}>
-      <meshPhysicalMaterial color={color} {...glossy} />
-    </mesh>
   )
 }
 
@@ -105,9 +67,8 @@ function Peek({ spot, index, animate, mobile }: { spot: Spot; index: number; ani
   const { viewport } = useThree()
   const start = useRef<number | null>(null)
 
-  const fx = mobile ? spot.mx : spot.x
-  const fy = mobile ? spot.my : spot.y
-  const size = spot.size * viewport.height * (mobile ? 0.7 : 1)
+  const [fx, fy] = mobile && spot.m ? spot.m : [spot.x, spot.y]
+  const size = spot.size * viewport.height * (mobile ? 0.8 : 1)
   const x = (fx - 0.5) * viewport.width
   const y = (0.5 - fy) * viewport.height
 
@@ -118,11 +79,11 @@ function Peek({ spot, index, animate, mobile }: { spot: Spot; index: number; ani
     if (start.current === null) start.current = t
 
     // Rise out from behind the shoulder (easeOutBack), one after another.
-    const p = animate ? Math.min(Math.max((t - start.current - 0.7 - index * 0.14) / 0.8, 0), 1) : 1
+    const p = animate ? Math.min(Math.max((t - start.current - 0.7 - index * 0.1) / 0.8, 0), 1) : 1
     const c = 1.9
     const rise = p === 0 ? 0 : 1 + (c + 1) * Math.pow(p - 1, 3) + c * Math.pow(p - 1, 2)
     const bob = animate ? Math.sin(t * 1.1 + index * 1.7) * size * 0.05 : 0
-    g.position.set(x, y - (1 - rise) * size * 1.2 + bob, 0)
+    g.position.set(x, y - (1 - rise) * size * 1.2 + bob, -index * 0.01)
     g.scale.setScalar(size * (0.7 + 0.3 * Math.min(rise, 1)))
 
     const sway = animate ? Math.sin(t * 0.7 + index) * 0.08 : 0
@@ -133,10 +94,7 @@ function Peek({ spot, index, animate, mobile }: { spot: Spot; index: number; ani
 
   return (
     <group ref={ref} scale={0}>
-      {spot.kind === 'ts' ? <TsLogo /> : null}
-      {spot.kind === 'next' ? <NextLogo /> : null}
-      {spot.kind === 'react' ? <ShapeLogo path={siReact.path} color="#61dafb" /> : null}
-      {spot.kind === 'tailwind' ? <ShapeLogo path={siTailwindcss.path} color="#06b6d4" /> : null}
+      <Tile spot={spot} />
     </group>
   )
 }
@@ -159,6 +117,8 @@ export default function HeroPeekIcons({ active }: { active: boolean }) {
     }
   }, [])
 
+  const spots = mobile ? SPOTS.filter((s) => s.m) : SPOTS
+
   return (
     <Canvas
       className="hero-peek__canvas"
@@ -176,8 +136,8 @@ export default function HeroPeekIcons({ active }: { active: boolean }) {
         <Lightformer intensity={0.7} position={[-5, 0, 3]} scale={[2, 6, 1]} />
         <Lightformer intensity={0.7} position={[5, 0, 3]} scale={[2, 6, 1]} />
       </Environment>
-      {SPOTS.map((spot, i) => (
-        <Peek key={spot.kind} spot={spot} index={i} animate={animate} mobile={mobile} />
+      {spots.map((spot, i) => (
+        <Peek key={spot.id} spot={spot} index={i} animate={animate} mobile={mobile} />
       ))}
     </Canvas>
   )
