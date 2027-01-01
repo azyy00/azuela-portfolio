@@ -334,48 +334,6 @@
   letter-spacing: -0.01em;
 }
 
-/* Bold line under the name: role on the left, location on the right. */
-.hero-tags {
-  position: absolute;
-  top: calc(37% + 4.4vw + clamp(1rem, 2.2vw, 2rem));
-  left: 0;
-  right: 0;
-  z-index: 3;
-  display: flex;
-  justify-content: space-between;
-  padding-inline: clamp(1.25rem, 2.5vw, 2.25rem);
-  pointer-events: none;
-}
-
-.hero-tags__item {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.75em;
-  margin: 0;
-  color: var(--color-ink);
-  font-size: clamp(1rem, 1.75vw, 1.75rem);
-  font-weight: 600;
-  letter-spacing: -0.02em;
-}
-
-.hero-tags__rule {
-  width: 2.2em;
-  height: 2px;
-  background: var(--color-ink);
-}
-
-.hero-tags__item svg {
-  width: 1.15em;
-  height: 1.15em;
-  stroke-width: 1.6;
-}
-
-@media (max-width: 767px) {
-  .hero-tags {
-    display: none;
-  }
-}
-
 /* The ghost button sits over the portrait, so it needs a solid face to stay readable. */
 .hero-actions .glass-button--ghost {
   background: var(--color-surface);

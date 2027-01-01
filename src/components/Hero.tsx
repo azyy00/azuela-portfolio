@@ -1,6 +1,6 @@
 import { useRef } from 'react'
 import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react'
-import { Globe, LayoutGrid } from 'lucide-react'
+import { LayoutGrid } from 'lucide-react'
 
 import { site } from '../content/content'
 import { GlassButtonLink } from './ui/glass-button'
@@ -47,23 +47,6 @@ export function Hero() {
           </span>
         ))}
       </motion.h1>
-
-      <motion.div
-        className="hero-tags"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.7, ease, delay: 0.55 }}
-        style={reduced ? undefined : { y: nameY }}
-      >
-        <p className="hero-tags__item">
-          <span className="hero-tags__rule" aria-hidden="true" />
-          {site.role}
-        </p>
-        <p className="hero-tags__item">
-          <Globe aria-hidden="true" />
-          Based in the Philippines
-        </p>
-      </motion.div>
 
       <motion.div className="hero-portrait" style={portraitStyle} aria-hidden="true">
         <img className="hero-portrait__img" src={cutoutSrc} alt="" draggable={false} />
