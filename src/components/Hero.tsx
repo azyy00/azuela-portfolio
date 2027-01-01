@@ -10,8 +10,8 @@ const ease = [0.16, 1, 0.3, 1] as const
 const NAME_WORDS = ['Anthony', 'Azuela']
 
 /**
- * A yellow disc behind the head, the name set enormous, and the cut-out
- * portrait in front of it all.
+ * The name set enormous with a cut-out of the portrait in front, so the
+ * letters pass behind the head.
  */
 export function Hero() {
   const sectionRef = useRef<HTMLElement>(null)
@@ -29,14 +29,6 @@ export function Hero() {
 
   return (
     <section id="top" ref={sectionRef} className="home-hero relative overflow-hidden">
-      <motion.div
-        className="hero-disc"
-        aria-hidden="true"
-        initial={reduced ? false : { scale: 0.6, opacity: 0 }}
-        animate={{ scale: 1, opacity: 1 }}
-        transition={{ duration: 1, ease, delay: 0.1 }}
-      />
-
       <motion.h1
         className="hero-name"
         aria-label={site.name}

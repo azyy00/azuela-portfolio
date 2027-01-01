@@ -264,19 +264,6 @@
   will-change: transform;
 }
 
-.hero-disc {
-  position: absolute;
-  left: 50%;
-  top: 8%;
-  z-index: 0;
-  width: min(44vw, 74svh);
-  aspect-ratio: 1;
-  margin-left: calc(min(44vw, 74svh) / -2);
-  border-radius: 50%;
-  background: var(--color-accent);
-  pointer-events: none;
-}
-
 .hero-portrait__img {
   display: block;
   width: 100%;
@@ -423,12 +410,6 @@
      Shrink the portrait and lift the name so only "Azuela" tucks under the hair. */
   .hero-portrait {
     height: 74%;
-  }
-
-  .hero-disc {
-    top: 27%;
-    width: 86vw;
-    margin-left: -43vw;
   }
 
   .hero-name {
