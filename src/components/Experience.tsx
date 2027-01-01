@@ -49,7 +49,7 @@ export function Experience() {
 
         <ul className="xp-grid">
           {experience.roles.map((role, i) => {
-            const current = /present/i.test(role.period)
+            const badge = role.status ?? (/present/i.test(role.period) ? 'Current' : null)
             return (
               <motion.li
                 key={`${role.org}-${role.title}`}
@@ -65,7 +65,7 @@ export function Experience() {
                     <h3 className="xp-card__title">{role.title}</h3>
                     <p className="xp-card__org">{role.org}</p>
                   </div>
-                  {current ? <span className="xp-card__now">Current</span> : null}
+                  {badge ? <span className={role.status ? 'xp-card__now xp-card__now--reserve' : 'xp-card__now'}>{badge}</span> : null}
                 </div>
                 <p className="xp-card__when">
                   {role.period} · {duration(role.period)}

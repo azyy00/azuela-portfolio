@@ -1579,6 +1579,11 @@
   white-space: nowrap;
 }
 
+.xp-card__now--reserve {
+  border-color: var(--color-ink);
+  background: var(--color-surface);
+}
+
 .xp-card__when {
   color: var(--color-muted);
   font-size: 0.82rem;
