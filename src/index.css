@@ -8,8 +8,8 @@
   --color-ink: #141414;
   --color-ink-soft: #4a4944;
   /* Secondary text that still clears 4.5:1 on the off-white page. */
-  --color-muted: #6b6963;
-  --color-line: #e4e2dc;
+  --color-muted: #56544e;
+  --color-line: #d9d7d0;
 
   /* One accent: a lime yellow, always with ink text on it (never as text). */
   --color-accent: #dff24a;
@@ -567,7 +567,7 @@
   border: 0;
   border-radius: 9999px;
   background: transparent;
-  color: var(--color-muted);
+  color: var(--color-ink-soft);
   cursor: pointer;
   font: inherit;
   font-size: 0.72rem;
@@ -1570,13 +1570,18 @@
 
 .xp-card__now {
   padding: 0.25rem 0.6rem;
-  border: 1px solid rgb(31 138 90 / 0.3);
+  border: 1px solid color-mix(in oklab, var(--color-accent) 70%, black);
   border-radius: 9999px;
-  background: rgb(31 138 90 / 0.08);
-  color: #1f7a50;
+  background: var(--color-accent);
+  color: var(--color-ink);
   font-size: 0.72rem;
   font-weight: 600;
   white-space: nowrap;
+}
+
+.xp-card__now--reserve {
+  border-color: var(--color-ink);
+  background: var(--color-surface);
 }
 
 .xp-card__when {
@@ -1683,8 +1688,8 @@
   width: var(--node);
   height: var(--node);
   border-radius: 50%;
-  border: 1px solid var(--color-accent);
-  background: var(--color-accent-soft);
+  border: 1px solid var(--color-ink);
+  background: var(--color-ink);
   box-shadow: 0 0 0 4px var(--color-bone);
 }
 
@@ -1711,7 +1716,7 @@
   width: 100%;
   height: 100%;
   transform-origin: top center;
-  background: var(--color-accent);
+  background: var(--color-ink);
   will-change: transform;
 }
 
@@ -1747,14 +1752,18 @@
   gap: 0.9rem;
   margin-bottom: 0.75rem;
   font-family: var(--font-mono);
-  font-size: 0.62rem;
+  font-size: 0.7rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--color-muted);
+  color: var(--color-ink-soft);
 }
 
 .work-item__index {
+  padding: 0.15rem 0.4rem;
+  border-radius: 0.3rem;
+  background: var(--color-accent);
   color: var(--color-ink);
+  font-weight: 600;
 }
 
 .work-item__year {
@@ -1880,10 +1889,10 @@
   border-radius: 0.5rem;
   background: var(--color-surface);
   font-family: var(--font-mono);
-  font-size: 0.6rem;
+  font-size: 0.66rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--color-ink-soft);
+  color: var(--color-ink);
   transition: border-color 0.3s var(--ease-out-expo), background 0.3s var(--ease-out-expo);
 }
 
@@ -2064,8 +2073,8 @@
   width: 0.45rem;
   height: 0.45rem;
   border-radius: 50%;
-  background: #3ecf8e;
-  box-shadow: 0 0 0 0.25rem rgb(62 207 142 / 0.15);
+  background: var(--color-accent);
+  box-shadow: 0 0 0 1.5px var(--color-ink);
 }
 
 .contact-title {
@@ -2374,7 +2383,7 @@
   font-style: italic;
   font-weight: 600;
   letter-spacing: -0.01em;
-  color: var(--color-ink-soft);
+  color: var(--color-ink);
 }
 
 .about-facts {

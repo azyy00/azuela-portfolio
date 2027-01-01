@@ -72,7 +72,7 @@ export const about = {
   heading: 'About',
   lead: 'I build the software the places around me needed.',
   summary:
-    "Junior full-stack developer at Goa Community College. I started in IT and administrative support, then took over building and maintaining the college's web systems — including a class scheduler now used across campus. I work mostly in React and TypeScript, and a background in graphic design keeps my interfaces clean and user-focused.",
+    "Full-stack developer from Camarines Sur. I spent almost two years at Goa Community College, starting in IT and administrative support, then building and maintaining the college's web systems — including a class scheduler used across campus. I work mostly in React and TypeScript, and a background in graphic design keeps my interfaces clean and user-focused.",
   facts: [
     { label: 'Role', value: 'Junior Full-Stack Developer' },
     { label: 'Focus', value: 'React & TypeScript web systems' },
@@ -224,20 +224,22 @@ export const experience = {
   roles: [
     {
       period: 'Dec 2025 - Present',
+      /** Shown in place of "Current" while between clients. */
+      status: 'On reserve',
       title: 'Social Media Manager',
       org: 'Bucketlist Company',
       logo: logoBucketlist,
-      body: 'Own the end-to-end Instagram strategy for the client account. I design the carousels and assets in Canva, write the hooks and CTAs across Reels and Stories that turn engagement into inbound DMs, run approvals through Slack, and handle daily comments and replies to keep reach up.',
+      body: 'Ran the end-to-end Instagram strategy for a client account: designed the carousels and assets in Canva, wrote the hooks and CTAs across Reels and Stories that turned engagement into inbound DMs, ran approvals through Slack, and handled daily comments and replies. Now on the team\'s reserve for new clients.',
     },
     {
-      period: 'Aug 2025 - Present',
+      period: 'Aug 2025 - Dec 2026',
       title: 'IT Support Staff',
       org: 'Goa Community College',
       logo: logoGcc,
-      body: 'Manage the computer laboratory and handle student records and office documentation.',
+      body: 'Managed the computer laboratory and handled student records and office documentation.',
     },
     {
-      period: 'Mar 2025 - Present',
+      period: 'Mar 2025 - Dec 2026',
       title: 'Full-stack Developer',
       org: 'Goa Community College',
       logo: logoGcc,
