@@ -273,6 +273,23 @@
   mask-composite: intersect;
 }
 
+/* Same box as the portrait, just behind it, so the logos peek over the shoulders. */
+.hero-peek {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  translate: -50% 0;
+  z-index: 1;
+  height: 100%;
+  aspect-ratio: 1125 / 844;
+  pointer-events: none;
+}
+
+.hero-peek__canvas {
+  width: 100% !important;
+  height: 100% !important;
+}
+
 .hero-portrait__img {
   display: block;
   width: 100%;
