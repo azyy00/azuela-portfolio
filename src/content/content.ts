@@ -172,7 +172,7 @@ export const projects: Project[] = [
 
 export const skills = {
   heading: 'What I work in',
-  note: 'Drawn from what is actually in my repositories, not a wish list.',
+  note: 'The tools I use every day.',
   groups: [
     {
       label: 'Interface',
@@ -193,10 +193,34 @@ export const skills = {
   ],
 }
 
+/**
+ * Video editing service and its sample reel. Each clip is a before/after of a
+ * real edit; `id` matches the files in src/assets/edits (.mp4 + .jpg poster).
+ */
+export const services = {
+  heading: 'Services',
+  note: 'I edit short videos for Reels, TikTok and Shorts. Here are a few before-and-after samples. Tap one to watch it with sound.',
+  offers: [
+    { title: 'Short-form editing', body: 'Reels, TikTok and Shorts cut for retention: pacing, hooks and clean jump cuts.' },
+    { title: 'Kinetic captions & titles', body: 'Animated type that moves with the voice, from bold captions to glass titles.' },
+    { title: 'Motion graphics & 3D', body: 'Intros, UI mockups, 3D scenes and paper-collage styles that make a brand stand out.' },
+    { title: 'Sound design', body: 'Effects and music timed to every cut, so the edit feels as good as it looks.' },
+  ],
+  clips: [
+    { id: 'mikko-launch', title: 'Mikko Lucernas launch', tag: 'Brand launch' },
+    { id: 'alex-boomers', title: 'Alex, “boomers”', tag: 'Kinetic captions' },
+    { id: 'intro-yellow', title: 'Personal intro, yellow', tag: 'Titles & UGC' },
+    { id: 'intro-3d', title: 'Personal intro, 3D', tag: 'Motion graphics' },
+    { id: 'sound-design', title: 'Sound design, 3D blue', tag: 'Sound design' },
+    { id: 'glass-titles', title: 'Glass titles & stickman', tag: 'Animated titles' },
+    { id: 'paper-collage', title: 'Nexus, paper collage', tag: 'Styled edit' },
+  ],
+} as const
+
 export const experience = {
   heading: 'Experience',
   signal: 'Work history',
-  note: 'Roles across software, operations, and digital communication.',
+  note: 'Where I\'ve worked so far.',
   roles: [
     {
       period: 'Dec 2025 - Present',
@@ -247,7 +271,7 @@ export const github = {
  */
 export const certificates = {
   heading: 'Certifications',
-  note: 'Nine DataCamp statements of accomplishment — the groundwork behind the data, SQL, and machine-learning skills.',
+  note: 'Courses I\'ve completed on DataCamp.',
   issuer: 'DataCamp',
   items: [
     { file: 'Python Cert', title: 'Introduction to Python', length: '4 hrs', date: 'Apr 2025' },
@@ -287,7 +311,7 @@ export const testimonials = {
 
 export const contact = {
   heading: 'Get in touch',
-  body: 'If you are working on something where the interface is the product, I would like to hear about it.',
+  body: 'Have a project or a question? Send me a message and I\'ll get back to you.',
   links: [
     { label: 'Email', href: `mailto:${site.email}`, value: site.email },
     { label: 'GitHub', href: site.github, value: 'github.com/azyy00' },
@@ -296,6 +320,7 @@ export const contact = {
 }
 
 export const nav = [
+  { label: 'Services', href: '#services' },
   { label: 'Work', href: '#work' },
   { label: 'Skills', href: '#skills' },
   { label: 'Experience', href: '#experience' },

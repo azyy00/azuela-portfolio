@@ -14,7 +14,7 @@ type State =
   | { status: 'failed' }
 
 /** The site's accent ramp (--color-level-1..4); the empty step comes from the card surface. */
-const SKYLINE_PALETTE = ['#3a1c1e', '#6e2b2f', '#ad3a3f', '#e5484d']
+const SKYLINE_PALETTE = ['#eef7b8', '#dff24a', '#a9bb1c', '#5f6b0a']
 
 export function Contributions() {
   const [state, setState] = useState<State>({ status: 'loading' })
@@ -47,15 +47,12 @@ export function Contributions() {
     <section id="activity" className="brand-section brand-section--activity">
       <div className="brand-shell">
         <SectionHeading
-          index="03"
-          signal="Public build log"
           heading={
             <>
               Recent <em className="sh-accent">Activity</em>
             </>
           }
           note={github.note}
-          aside={<span className="meta">@{site.githubUser} / last 12 months</span>}
         />
 
         <motion.div
@@ -78,7 +75,7 @@ export function Contributions() {
           {state.status === 'failed' ? (
             <p className="py-10 text-center text-sm text-muted">
               Could not load the contribution graph.{' '}
-              <a href={site.github} className="text-accent hover:underline">
+              <a href={site.github} className="text-ink underline decoration-accent decoration-2 underline-offset-4">
                 View it on GitHub
               </a>
               .

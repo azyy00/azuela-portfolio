@@ -3,7 +3,7 @@ import {
   Code2,
   House,
   Mail,
-  ArrowUpRight,
+  Sparkles,
   Trophy,
   UserRound,
   type LucideIcon,
@@ -16,6 +16,7 @@ import { GlassButtonLink } from './ui/glass-button'
 
 const icons: Record<string, LucideIcon> = {
   '#top': House,
+  '#services': Sparkles,
   '#work': BriefcaseBusiness,
   '#skills': Code2,
   '#experience': Trophy,
@@ -24,6 +25,7 @@ const icons: Record<string, LucideIcon> = {
 }
 
 const expandableTabs: TabItem[] = [
+  { title: 'Services', icon: Sparkles },
   { title: 'Work', icon: BriefcaseBusiness },
   { title: 'Skills', icon: Code2 },
   { type: 'separator' },
@@ -34,6 +36,7 @@ const expandableTabs: TabItem[] = [
 ]
 
 const tabLinks: Array<string | null> = [
+  '#services',
   '#work',
   '#skills',
   null,
@@ -49,14 +52,14 @@ export function Nav() {
   return (
     <header className="site-nav">
       <a href="#top" className="site-nav__logo" aria-label={`${site.name} home`}>
-        <span data-wordmark="AZZY">AZZY</span>
+        AZZY
       </a>
 
       <nav className="site-nav__bar" aria-label="Primary navigation">
         <ExpandableTabs
           tabs={expandableTabs}
           className="site-nav__tabs"
-          activeColor="text-accent"
+          activeColor="text-ink"
           onChange={(index) => {
             const href = index === null ? null : tabLinks[index]
             if (href) scrollToSection(href)
@@ -65,8 +68,8 @@ export function Nav() {
       </nav>
 
       <GlassButtonLink href="#contact" className="site-nav__hire" size="sm">
+        <Mail aria-hidden="true" />
         <span>Hire me</span>
-        <ArrowUpRight aria-hidden="true" />
       </GlassButtonLink>
 
       <nav className="site-nav__dock" aria-label="Quick navigation">

@@ -3,6 +3,7 @@ import { Cursor } from './components/Cursor'
 import { Nav } from './components/Nav'
 import { Hero } from './components/Hero'
 import { HeroMarquee } from './components/HeroMarquee'
+import { Services } from './components/Services'
 import { Work } from './components/Work'
 import { Skills } from './components/Skills'
 import { Contributions } from './components/Contributions'
@@ -31,6 +32,9 @@ export default function App() {
         <HeroScrollAnimation>
           <Hero />
           <HeroMarquee />
+        </HeroScrollAnimation>
+        <HeroScrollAnimation>
+          <Services />
         </HeroScrollAnimation>
         <HeroScrollAnimation>
           <Work />

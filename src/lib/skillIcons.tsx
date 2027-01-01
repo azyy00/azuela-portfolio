@@ -115,12 +115,17 @@ export function brandIcon(name: string): SimpleIcon | undefined {
   return BRAND_ICONS[name]
 }
 
+/** Near-white brand marks are darkened so they show on the light page. */
+function visibleHex(hex: string) {
+  const n = parseInt(hex, 16)
+  const luma = 0.2126 * ((n >> 16) & 255) + 0.7152 * ((n >> 8) & 255) + 0.0722 * (n & 255)
+  return luma > 225 ? '#141414' : `#${hex}`
+}
+
 export function skillColor(name: string): string {
   const icon = brandIcon(name)
   if (icon) {
-    // Next.js and Vercel publish black marks. Lift them on the dark surface
-    // so the official shape remains visible without inventing a new hue.
-    return icon.hex === '000000' ? '#F4F4F5' : `#${icon.hex}`
+    return visibleHex(icon.hex)
   }
 
   return SUPPORTING_COLORS[name] ?? '#9A918F'
@@ -133,7 +138,7 @@ export function BrandIcon({ icon }: { icon: SimpleIcon }) {
       className="h-[1.1em] w-[1.1em] shrink-0"
       fill="currentColor"
       viewBox="0 0 24 24"
-      style={{ color: icon.hex === '000000' ? '#F4F4F5' : `#${icon.hex}` }}
+      style={{ color: visibleHex(icon.hex) }}
     >
       <path d={icon.path} />
     </svg>

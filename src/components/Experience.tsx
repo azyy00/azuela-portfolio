@@ -1,70 +1,81 @@
+import { motion, useReducedMotion } from 'motion/react'
+
 import { experience } from '../content/content'
 import { SectionHeading } from './ui/section-heading'
-import Timeline, { type JourneyItem, type Month } from './ui/timeline'
 
-const MONTHS: Month[] = [
-  'January', 'February', 'March', 'April', 'May', 'June',
-  'July', 'August', 'September', 'October', 'November', 'December',
-]
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 
-/**
- * Each role becomes a milestone at its start date ("Dec 2025 - Present" →
- * 2025 December). Oldest first, alternating above and below the line.
- */
-const milestones: JourneyItem[] = experience.roles
-  .map((role) => {
-    const [mon = '', year = ''] = role.period.split(/\s+-\s+/)[0]!.trim().split(/\s+/)
-    const month = MONTHS.find((m) => m.startsWith(mon)) ?? 'January'
-    return {
-      id: `${year}-${month.toLowerCase()}-${role.title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`,
-      year,
-      month,
-      content: `${role.title}, ${role.org}`,
-      position: 'top' as const,
-    }
-  })
-  .sort((a, b) => Number(a.year) - Number(b.year) || MONTHS.indexOf(a.month) - MONTHS.indexOf(b.month))
-  .map((item, i) => ({ ...item, position: i % 2 === 0 ? ('top' as const) : ('bottom' as const) }))
+/** "Mar 2025" → months since year 0, or null for "Present". */
+function toMonth(label: string) {
+  const [mon, year] = label.trim().split(/\s+/)
+  const m = MONTHS.indexOf(mon ?? '')
+  return m < 0 || !year ? null : Number(year) * 12 + m
+}
 
-const firstYear = milestones[0]?.year ?? ''
+/** How long a period like "Aug 2025 - Present" or "Jul 2024" lasted, e.g. "1 yr 3 mos". */
+function duration(period: string) {
+  const [from = '', to] = period.split(/\s+-\s+/)
+  const now = new Date()
+  const start = toMonth(from) ?? 0
+  const end = to === undefined ? start : (toMonth(to) ?? now.getFullYear() * 12 + now.getMonth())
+  const total = Math.max(1, end - start + 1)
+  const yrs = Math.floor(total / 12)
+  const mos = total % 12
+  return [yrs && `${yrs} yr${yrs > 1 ? 's' : ''}`, mos && `${mos} mo${mos > 1 ? 's' : ''}`].filter(Boolean).join(' ')
+}
 
 export function Experience() {
+  const reduced = useReducedMotion()
+
   return (
     <section id="experience" className="brand-section brand-section--experience">
-      <div className="brand-shell xp-shell">
+      <div className="brand-shell">
         <SectionHeading
-          index="04"
           heading={
             <>
               Work <em className="sh-accent">Experience</em>
             </>
           }
-          signal="Career"
           note={experience.note}
           aside={
             <div className="xp-education">
-              <p className="meta">{experience.education.label}</p>
+              <p className="xp-education__label">{experience.education.label}</p>
               <p className="xp-education__degree">{experience.education.degree}</p>
               <p className="xp-education__school">{experience.education.school}</p>
               <p className="xp-education__year">{experience.education.year}</p>
             </div>
           }
         />
-      </div>
 
-      {/* Pinned horizontal scroll: the section scrolls sideways through the roles. */}
-      <Timeline
-        title="Career path"
-        periodLabel={`${firstYear} — Present`}
-        items={milestones}
-        textColor="var(--color-ink)"
-        mutedTextColor="var(--color-ink-soft)"
-        activeColor="var(--color-accent)"
-        backgroundColor="var(--color-bone)"
-        imageUrl=""
-        duration={1.4}
-        className="xp-timeline-pin"
-      />
+        <ul className="xp-grid">
+          {experience.roles.map((role, i) => {
+            const current = /present/i.test(role.period)
+            return (
+              <motion.li
+                key={`${role.org}-${role.title}`}
+                className="xp-card"
+                initial={reduced ? false : { opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '0px 0px -10% 0px' }}
+                transition={{ duration: 0.6, delay: (i % 2) * 0.08, ease: [0.16, 1, 0.3, 1] }}
+              >
+                <div className="xp-card__head">
+                  <img src={role.logo} alt="" className="xp-card__logo" loading="lazy" />
+                  <div className="min-w-0">
+                    <h3 className="xp-card__title">{role.title}</h3>
+                    <p className="xp-card__org">{role.org}</p>
+                  </div>
+                  {current ? <span className="xp-card__now">Current</span> : null}
+                </div>
+                <p className="xp-card__when">
+                  {role.period} · {duration(role.period)}
+                </p>
+                <p className="xp-card__body">{role.body}</p>
+              </motion.li>
+            )
+          })}
+        </ul>
+      </div>
     </section>
   )
 }

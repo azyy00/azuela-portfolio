@@ -12,7 +12,7 @@ export function Contact() {
   return (
     <section id="contact" className="brand-section brand-section--contact">
       <div className="brand-shell contact-shell">
-        <SectionHeading index="07" heading="Contact" signal={site.availability} note={contact.body} />
+        <SectionHeading heading="Contact" note={contact.body} />
 
         <div className="contact-layout">
           <div className="contact-copy">
@@ -44,10 +44,6 @@ export function Contact() {
           </div>
 
           <div className="contact-panel">
-            <div className="brand-panel-bar">
-              <span>new-message.txt</span>
-              <span>mailto / secure handoff</span>
-            </div>
             <ContactForm email={site.email} />
           </div>
         </div>

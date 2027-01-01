@@ -35,8 +35,8 @@ function CardVideo({ reduced, ...props }: React.ComponentProps<'video'> & { redu
   return <video ref={ref} preload="none" loop muted playsInline {...props} />
 }
 
-// Per-project gradient wash for the preview card. Deep, saturated pairs so white
-// copy stays legible over them — the "colorful" cue without turning pastel.
+// Per-project card colour (the first of each pair is used as a solid fill).
+// Deep, saturated tones so white copy stays legible over them.
 const ACCENTS: Array<[string, string]> = [
   ['#c81e4a', '#4f0f2b'], // rose → wine
   ['#2f6df0', '#4a27b8'], // blue → indigo
