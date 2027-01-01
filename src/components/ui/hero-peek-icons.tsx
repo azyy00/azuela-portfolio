@@ -31,13 +31,13 @@ type Spot = {
 }
 
 const SPOTS: Spot[] = [
-  { id: 'js', src: javascript, body: '#ffffff', x: 0.1, y: 0.765, size: 0.09, tilt: [0.15, 0.5, 0.2] },
-  { id: 'ts', src: typescript, body: '#3178c6', x: 0.165, y: 0.72, size: 0.095, tilt: [0.1, 0.42, -0.12], m: [0.335, 0.715] },
-  { id: 'claude', src: claudeCode, body: '#000000', x: 0.232, y: 0.672, size: 0.105, tilt: [0.2, 0.35, 0.14], m: [0.385, 0.675] },
-  { id: 'grok', src: grok, body: '#ffffff', x: 0.298, y: 0.632, size: 0.09, tilt: [0.25, 0.25, -0.1] },
-  { id: 'chatgpt', src: chatgpt, body: '#ffffff', x: 0.705, y: 0.64, size: 0.095, tilt: [0.2, -0.3, 0.1], m: [0.615, 0.675] },
-  { id: 'capcut', src: capcut, body: '#eeeff8', x: 0.775, y: 0.69, size: 0.105, tilt: [0.12, -0.38, -0.14], m: [0.665, 0.715] },
-  { id: 'video', src: videoApp, body: '#000000', x: 0.85, y: 0.745, size: 0.095, tilt: [0.15, -0.48, 0.16] },
+  { id: 'js', src: javascript, body: '#ffffff', x: 0.14, y: 0.735, size: 0.09, tilt: [0.15, 0.5, 0.2] },
+  { id: 'ts', src: typescript, body: '#3178c6', x: 0.195, y: 0.7, size: 0.095, tilt: [0.1, 0.42, -0.12], m: [0.335, 0.715] },
+  { id: 'claude', src: claudeCode, body: '#000000', x: 0.252, y: 0.66, size: 0.105, tilt: [0.2, 0.35, 0.14], m: [0.385, 0.675] },
+  { id: 'grok', src: grok, body: '#ffffff', x: 0.31, y: 0.625, size: 0.09, tilt: [0.25, 0.25, -0.1] },
+  { id: 'chatgpt', src: chatgpt, body: '#ffffff', x: 0.7, y: 0.63, size: 0.095, tilt: [0.2, -0.3, 0.1], m: [0.615, 0.675] },
+  { id: 'capcut', src: capcut, body: '#eeeff8', x: 0.765, y: 0.675, size: 0.105, tilt: [0.12, -0.38, -0.14], m: [0.665, 0.715] },
+  { id: 'video', src: videoApp, body: '#000000', x: 0.83, y: 0.72, size: 0.095, tilt: [0.15, -0.48, 0.16] },
 ]
 
 const DEPTH = 0.28
@@ -83,8 +83,8 @@ function Peek({ spot, index, animate, mobile }: { spot: Spot; index: number; ani
     const c = 1.9
     const rise = p === 0 ? 0 : 1 + (c + 1) * Math.pow(p - 1, 3) + c * Math.pow(p - 1, 2)
     const bob = animate ? Math.sin(t * 1.1 + index * 1.7) * size * 0.05 : 0
-    g.position.set(x, y - (1 - rise) * size * 1.2 + bob, -index * 0.01)
-    g.scale.setScalar(size * (0.7 + 0.3 * Math.min(rise, 1)))
+    g.position.set(x, y - (1 - rise) * size * 0.55 + bob, -index * 0.01)
+    g.scale.setScalar(size * Math.max(rise, 0))
 
     const sway = animate ? Math.sin(t * 0.7 + index) * 0.08 : 0
     g.rotation.x = THREE.MathUtils.lerp(g.rotation.x, spot.tilt[0] - pointer.y * 0.2, 0.08)
