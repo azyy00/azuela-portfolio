@@ -1,4 +1,4 @@
-import { Suspense, lazy, useEffect, useRef, useState } from 'react'
+import { useRef } from 'react'
 import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react'
 import { ArrowDownRight, ArrowUpRight } from 'lucide-react'
 
@@ -6,14 +6,12 @@ import { site } from '../content/content'
 import { GlassButtonLink } from './ui/glass-button'
 import cutoutSrc from '../assets/hero-portrait-cutout.webp'
 
-const HeroStack3D = lazy(() => import('./ui/hero-stack-3d'))
-
 const ease = [0.16, 1, 0.3, 1] as const
 const NAME_WORDS = ['Anthony', 'Azuela']
 
 /**
- * A yellow disc behind the head, the name set enormous, 3D tech logos popping
- * up on both sides, and the cut-out portrait in front of it all.
+ * A yellow disc behind the head, the name set enormous, and the cut-out
+ * portrait in front of it all.
  */
 export function Hero() {
   const sectionRef = useRef<HTMLElement>(null)
@@ -28,20 +26,6 @@ export function Hero() {
   const copyOpacity = useTransform(scrollYProgress, [0, 0.82], [1, 0.28])
 
   const portraitStyle = reduced ? undefined : { y: portraitY, scale: portraitScale }
-
-  // The 3D logos load after first paint and stop rendering once scrolled away.
-  const [mounted, setMounted] = useState(false)
-  const [inView, setInView] = useState(true)
-  useEffect(() => {
-    const id = requestAnimationFrame(() => setMounted(true))
-    const el = sectionRef.current
-    const io = el ? new IntersectionObserver(([e]) => setInView(e!.isIntersecting)) : null
-    if (el) io!.observe(el)
-    return () => {
-      cancelAnimationFrame(id)
-      io?.disconnect()
-    }
-  }, [])
 
   return (
     <section id="top" ref={sectionRef} className="home-hero relative overflow-hidden">
@@ -71,14 +55,6 @@ export function Hero() {
           </span>
         ))}
       </motion.h1>
-
-      <div className="hero-stack" aria-hidden="true">
-        {mounted ? (
-          <Suspense fallback={null}>
-            <HeroStack3D active={inView} />
-          </Suspense>
-        ) : null}
-      </div>
 
       <motion.div className="hero-portrait" style={portraitStyle} aria-hidden="true">
         <img className="hero-portrait__img" src={cutoutSrc} alt="" draggable={false} />

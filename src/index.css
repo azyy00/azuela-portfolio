@@ -277,19 +277,6 @@
   pointer-events: none;
 }
 
-/* The 3D logos sit in front of the name and behind the portrait. */
-.hero-stack {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-}
-
-.hero-stack__canvas {
-  width: 100% !important;
-  height: 100% !important;
-}
-
 .hero-portrait__img {
   display: block;
   width: 100%;
