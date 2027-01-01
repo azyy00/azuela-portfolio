@@ -50,7 +50,7 @@ const transition = { delay: 0.06, type: 'spring', bounce: 0, duration: 0.45 } as
 export function ExpandableTabs({
   tabs,
   className,
-  activeColor = 'text-accent',
+  activeColor = 'text-ink',
   onChange,
 }: ExpandableTabsProps) {
   const [selected, setSelected] = React.useState<number | null>(null)

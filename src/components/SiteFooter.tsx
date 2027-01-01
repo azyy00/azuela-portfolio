@@ -58,7 +58,7 @@ export function SiteFooter() {
         meta={`© ${new Date().getFullYear()} · ${site.location}`}
         columns={columns}
         onBackToTop={() => scrollToSection('#top')}
-        palette={{ background: '#fafaf7', ink: '#141414', warm: '#e5484d' }}
+        palette={{ background: '#fafaf7', ink: '#141414', warm: '#a9bb1c' }}
         fontFamily="'Geist Variable', 'Helvetica Neue', sans-serif"
         monoFamily="'Geist Mono Variable', 'SF Mono', monospace"
         // The word is sized to the width, so on a phone it is short: show all of it rather than cropping.

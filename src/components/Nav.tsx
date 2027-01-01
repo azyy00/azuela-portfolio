@@ -60,7 +60,7 @@ export function Nav() {
         <ExpandableTabs
           tabs={expandableTabs}
           className="site-nav__tabs"
-          activeColor="text-accent"
+          activeColor="text-ink"
           onChange={(index) => {
             const href = index === null ? null : tabLinks[index]
             if (href) scrollToSection(href)

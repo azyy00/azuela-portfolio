@@ -11,16 +11,16 @@
   --color-muted: #6b6963;
   --color-line: #e4e2dc;
 
-  /* One accent, used sparingly: active states, links, the focus ring. */
-  --color-accent: #e5484d;
-  --color-accent-soft: #fdecec;
+  /* One accent: a lime yellow, always with ink text on it (never as text). */
+  --color-accent: #dff24a;
+  --color-accent-soft: #f6fbd4;
 
   /* Contribution heatmap ramp: empty day, then four steps toward the accent. */
   --color-level-0: #ecebe6;
-  --color-level-1: #f7c6c8;
-  --color-level-2: #ef8f93;
-  --color-level-3: #e5484d;
-  --color-level-4: #a3262b;
+  --color-level-1: #eef7b8;
+  --color-level-2: #dff24a;
+  --color-level-3: #a9bb1c;
+  --color-level-4: #5f6b0a;
 
   /* Tag colours: dim washes on dark, not pastel fills. */
   --color-tag-a: #e8f0f7;
@@ -73,11 +73,11 @@
 
   ::selection {
     background: var(--color-accent);
-    color: var(--color-bone);
+    color: var(--color-ink);
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-accent);
+    outline: 2px solid var(--color-ink);
     outline-offset: 3px;
   }
 }
@@ -162,14 +162,16 @@
     align-items: center;
     justify-content: center;
     min-height: 2.75rem;
-    border: 1px solid var(--color-line);
-    background: var(--color-surface);
+    border: 1px solid rgb(255 255 255 / 0.75);
+    background: rgb(255 255 255 / 0.55);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    backdrop-filter: blur(18px) saturate(160%);
     color: var(--color-ink);
     font: inherit;
     line-height: 1;
     overflow: hidden;
     text-decoration: none;
-    box-shadow: 0 1px 2px rgb(20 20 20 / 0.06);
+    box-shadow: 0 0.5rem 1.75rem rgb(20 20 20 / 0.08), inset 0 0 0 1px rgb(20 20 20 / 0.05);
     transition:
       border-color 180ms var(--ease-out-expo),
       background-color 180ms var(--ease-out-expo),
@@ -216,14 +218,14 @@
   .glass-button--accent {
     border-color: var(--color-accent);
     background: var(--color-accent);
-    color: var(--color-bone);
+    color: var(--color-ink);
   }
 
   .glass-button--accent:hover:not(:disabled),
   .glass-button--accent:focus-visible {
-    border-color: color-mix(in oklab, var(--color-accent) 72%, white);
-    background: color-mix(in oklab, var(--color-accent) 82%, white);
-    color: var(--color-bone);
+    border-color: color-mix(in oklab, var(--color-accent) 86%, black);
+    background: color-mix(in oklab, var(--color-accent) 90%, black);
+    color: var(--color-ink);
   }
 
   .glass-button--ghost {
@@ -260,15 +262,32 @@
   aspect-ratio: 1125 / 844;
   pointer-events: none;
   will-change: transform;
-  /* Feather the shoulders where the photo was cropped at its sides and bottom. */
-  -webkit-mask-image:
-    linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent),
-    linear-gradient(180deg, #000 78%, transparent);
-  -webkit-mask-composite: source-in;
-  mask-image:
-    linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent),
-    linear-gradient(180deg, #000 78%, transparent);
-  mask-composite: intersect;
+}
+
+.hero-disc {
+  position: absolute;
+  left: 50%;
+  top: 8%;
+  z-index: 0;
+  width: min(44vw, 74svh);
+  aspect-ratio: 1;
+  margin-left: calc(min(44vw, 74svh) / -2);
+  border-radius: 50%;
+  background: var(--color-accent);
+  pointer-events: none;
+}
+
+/* The 3D logos sit in front of the name and behind the portrait. */
+.hero-stack {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.hero-stack__canvas {
+  width: 100% !important;
+  height: 100% !important;
 }
 
 .hero-portrait__img {
@@ -419,6 +438,12 @@
     height: 74%;
   }
 
+  .hero-disc {
+    top: 27%;
+    width: 86vw;
+    margin-left: -43vw;
+  }
+
   .hero-name {
     top: 13%;
     flex-direction: column;
@@ -525,9 +550,12 @@
   min-height: 3rem;
   gap: 0.2rem;
   padding: 0.3rem;
-  border: 1px solid var(--color-line);
   border-radius: 9999px;
-  background: rgb(255 255 255 / 0.82);
+  border: 1px solid rgb(255 255 255 / 0.75);
+  background: rgb(255 255 255 / 0.55);
+  box-shadow: 0 0.5rem 1.75rem rgb(20 20 20 / 0.08), inset 0 0 0 1px rgb(20 20 20 / 0.05);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  backdrop-filter: blur(18px) saturate(160%);
   box-shadow: 0 0.8rem 2rem rgb(0 0 0 / 0.18);
   backdrop-filter: blur(14px);
 }
@@ -568,12 +596,12 @@
 }
 
 .expandable-tabs__button[data-selected='true'] {
-  background: var(--color-surface-alt);
-  color: var(--color-accent);
+  background: var(--color-accent);
+  color: var(--color-ink);
 }
 
 .expandable-tabs__button[data-selected='true']:focus-visible {
-  outline: 2px solid var(--color-accent);
+  outline: 2px solid var(--color-ink);
   outline-offset: 2px;
 }
 
@@ -606,7 +634,7 @@
 }
 
 .site-nav__logo:hover {
-  color: var(--color-accent);
+  color: var(--color-ink);
 }
 
 .site-nav__hire {
@@ -620,7 +648,7 @@
 .site-nav__hire .glass-button {
   width: 100%;
   min-height: 2.55rem;
-  background: rgb(255 255 255 / 0.82);
+  background: rgb(255 255 255 / 0.55);
 }
 
 .site-nav__hire .glass-button-text {
@@ -672,10 +700,12 @@
     align-items: center;
     gap: 0.2rem;
     padding: 0.3rem;
-    border: 1px solid var(--color-line);
+    border: 1px solid rgb(255 255 255 / 0.75);
     border-radius: 9999px;
-    background: rgb(255 255 255 / 0.9);
-    box-shadow: 0 1rem 2.5rem rgb(0 0 0 / 0.35);
+    background: rgb(255 255 255 / 0.55);
+    box-shadow: 0 0.75rem 2rem rgb(20 20 20 / 0.12), inset 0 0 0 1px rgb(20 20 20 / 0.05);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    backdrop-filter: blur(18px) saturate(160%);
     transform: translateX(50%);
     pointer-events: auto;
   }
@@ -838,7 +868,7 @@
   font-size: 0.625rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--color-accent);
+  color: var(--color-ink);
   backdrop-filter: blur(6px);
   opacity: 0;
   transform: translateY(-4px);
@@ -869,7 +899,7 @@
 }
 
 .cert-card:hover .cert-card__go {
-  color: var(--color-accent);
+  color: var(--color-ink);
   border-color: color-mix(in oklab, var(--color-accent) 50%, var(--color-line));
   transform: translate(2px, -2px);
 }
@@ -962,7 +992,7 @@
   font-family: var(--font-mono);
   font-size: 0.7rem;
   letter-spacing: 0.16em;
-  color: var(--color-accent);
+  color: var(--color-ink);
 }
 
 .cs-slide__title {
@@ -1051,7 +1081,7 @@
   font-family: var(--font-mono);
   font-size: 0.62rem;
   letter-spacing: 0.12em;
-  color: var(--color-accent);
+  color: var(--color-ink);
 }
 
 .cs-info__title {
@@ -1268,14 +1298,18 @@
   text-wrap: balance;
 }
 
-/* Shared title accent: the site's serif-italic red voice, used to lift one word
-   of every section headline so the headers read as one modern editorial system. */
+/* Shared title accent: one serif-italic word per headline on a yellow highlight. */
 .sh-accent {
   font-family: var(--font-serif);
   font-style: italic;
   font-weight: 400;
   letter-spacing: -0.01em;
-  color: var(--color-accent);
+  padding: 0 0.14em 0.02em;
+  border-radius: 0.14em;
+  background: var(--color-accent);
+  color: var(--color-ink);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
 
 .brand-section-heading__note {
@@ -1304,8 +1338,12 @@
 
 .svc-offers li {
   padding: 0.4rem 0.85rem;
-  border: 1px solid var(--color-line);
   border-radius: 9999px;
+  border: 1px solid rgb(255 255 255 / 0.75);
+  background: rgb(255 255 255 / 0.55);
+  box-shadow: 0 0.25rem 0.9rem rgb(20 20 20 / 0.08), inset 0 0 0 1px rgb(20 20 20 / 0.05);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  backdrop-filter: blur(18px) saturate(160%);
   color: var(--color-ink-soft);
   font-size: 0.85rem;
 }
@@ -1365,6 +1403,7 @@
 
 .edit-card__media:hover .edit-card__play {
   background: var(--color-accent);
+  color: var(--color-ink);
 }
 
 .edit-card__title {
@@ -1462,7 +1501,7 @@
   justify-content: space-between;
 }
 
-/* Experience — simple white cards. */
+/* Experience — glass cards. */
 .xp-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1477,10 +1516,12 @@
   flex-direction: column;
   gap: 0.9rem;
   padding: clamp(1.25rem, 2.4vw, 1.75rem);
-  border: 1px solid var(--color-line);
   border-radius: 1.1rem;
-  background: var(--color-surface);
-  box-shadow: 0 1px 2px rgb(20 20 20 / 0.04);
+  border: 1px solid rgb(255 255 255 / 0.75);
+  background: rgb(255 255 255 / 0.55);
+  box-shadow: 0 0.5rem 1.75rem rgb(20 20 20 / 0.08), inset 0 0 0 1px rgb(20 20 20 / 0.05);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  backdrop-filter: blur(18px) saturate(160%);
 }
 
 .xp-card__head {
@@ -1583,7 +1624,7 @@
 }
 
 .brand-panel-bar > span:last-child {
-  color: var(--color-accent);
+  color: var(--color-ink);
 }
 
 /* Work / case files */
@@ -1700,7 +1741,7 @@
 }
 
 .work-item__index {
-  color: var(--color-accent);
+  color: var(--color-ink);
 }
 
 .work-item__year {
@@ -2032,7 +2073,7 @@
   max-width: 100%;
   margin-top: clamp(1.5rem, 3vw, 2.25rem);
   padding-bottom: 0.35rem;
-  border-bottom: 1px solid var(--color-accent);
+  border-bottom: 3px solid var(--color-accent);
   color: var(--color-ink);
   font-size: clamp(1rem, 1.9vw, 1.5rem);
   font-weight: 500;
@@ -2045,12 +2086,12 @@
   width: 1.1em;
   height: 1.1em;
   flex: 0 0 auto;
-  color: var(--color-accent);
+  color: var(--color-ink);
   transition: transform 220ms var(--ease-out-expo);
 }
 
 .contact-email:hover {
-  color: var(--color-accent);
+  color: var(--color-ink);
 }
 
 .contact-email:hover svg {
@@ -2105,9 +2146,12 @@
 
 .contact-panel {
   overflow: hidden;
-  border: 1px solid var(--color-line);
-  border-radius: 0.65rem;
-  background: var(--color-surface);
+  border-radius: 1.1rem;
+  border: 1px solid rgb(255 255 255 / 0.75);
+  background: rgb(255 255 255 / 0.55);
+  box-shadow: 0 0.5rem 1.75rem rgb(20 20 20 / 0.08), inset 0 0 0 1px rgb(20 20 20 / 0.05);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  backdrop-filter: blur(18px) saturate(160%);
 }
 
 .contact-form {

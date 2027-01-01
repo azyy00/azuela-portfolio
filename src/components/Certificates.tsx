@@ -68,7 +68,7 @@ export function Certificates() {
                 rel="noopener noreferrer"
                 className="group flex h-full items-baseline gap-3 px-4 py-3.5 transition-colors hover:bg-surface-alt"
               >
-                <span className="meta text-accent">{String(index + 1).padStart(2, '0')}</span>
+                <span className="meta text-ink">{String(index + 1).padStart(2, '0')}</span>
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-sm text-ink">{item.title}</span>
                   <span className="meta block">

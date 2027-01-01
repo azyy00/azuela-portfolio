@@ -14,7 +14,7 @@ type State =
   | { status: 'failed' }
 
 /** The site's accent ramp (--color-level-1..4); the empty step comes from the card surface. */
-const SKYLINE_PALETTE = ['#f7c6c8', '#ef8f93', '#e5484d', '#a3262b']
+const SKYLINE_PALETTE = ['#eef7b8', '#dff24a', '#a9bb1c', '#5f6b0a']
 
 export function Contributions() {
   const [state, setState] = useState<State>({ status: 'loading' })
@@ -75,7 +75,7 @@ export function Contributions() {
           {state.status === 'failed' ? (
             <p className="py-10 text-center text-sm text-muted">
               Could not load the contribution graph.{' '}
-              <a href={site.github} className="text-accent hover:underline">
+              <a href={site.github} className="text-ink underline decoration-accent decoration-2 underline-offset-4">
                 View it on GitHub
               </a>
               .
