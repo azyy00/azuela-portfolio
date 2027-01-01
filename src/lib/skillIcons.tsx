@@ -115,11 +115,11 @@ export function brandIcon(name: string): SimpleIcon | undefined {
   return BRAND_ICONS[name]
 }
 
-/** Near-black brand marks (Next.js, Vercel, Express) are lifted so they show on the dark page. */
+/** Near-white brand marks are darkened so they show on the light page. */
 function visibleHex(hex: string) {
   const n = parseInt(hex, 16)
   const luma = 0.2126 * ((n >> 16) & 255) + 0.7152 * ((n >> 8) & 255) + 0.0722 * (n & 255)
-  return luma < 40 ? '#F4F4F5' : `#${hex}`
+  return luma > 225 ? '#141414' : `#${hex}`
 }
 
 export function skillColor(name: string): string {

@@ -4,15 +4,14 @@ import { ArrowDownRight, ArrowUpRight } from 'lucide-react'
 
 import { site } from '../content/content'
 import { GlassButtonLink } from './ui/glass-button'
-import { ShaderBackground } from './ui/hero'
 import cutoutSrc from '../assets/hero-portrait-cutout.webp'
 
 const ease = [0.16, 1, 0.3, 1] as const
 const NAME_WORDS = ['Anthony', 'Azuela']
 
 /**
- * Three layers: a plasma shader for the backdrop, the name set enormous, and a
- * cut-out of the portrait in front, so the letters pass behind the head.
+ * The name set enormous with a cut-out of the portrait in front, so the
+ * letters pass behind the head.
  */
 export function Hero() {
   const sectionRef = useRef<HTMLElement>(null)
@@ -30,10 +29,6 @@ export function Hero() {
 
   return (
     <section id="top" ref={sectionRef} className="home-hero relative overflow-hidden">
-      <div className="hero-shader" aria-hidden="true">
-        <ShaderBackground />
-      </div>
-
       <motion.h1
         className="hero-name"
         aria-label={site.name}

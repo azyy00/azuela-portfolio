@@ -14,7 +14,7 @@ type State =
   | { status: 'failed' }
 
 /** The site's accent ramp (--color-level-1..4); the empty step comes from the card surface. */
-const SKYLINE_PALETTE = ['#3a1c1e', '#6e2b2f', '#ad3a3f', '#e5484d']
+const SKYLINE_PALETTE = ['#f7c6c8', '#ef8f93', '#e5484d', '#a3262b']
 
 export function Contributions() {
   const [state, setState] = useState<State>({ status: 'loading' })
