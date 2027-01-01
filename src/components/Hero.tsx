@@ -1,6 +1,6 @@
 import { useRef } from 'react'
 import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react'
-import { ArrowDownRight, ArrowUpRight } from 'lucide-react'
+import { Globe, LayoutGrid } from 'lucide-react'
 
 import { site } from '../content/content'
 import { GlassButtonLink } from './ui/glass-button'
@@ -48,6 +48,23 @@ export function Hero() {
         ))}
       </motion.h1>
 
+      <motion.div
+        className="hero-tags"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.7, ease, delay: 0.55 }}
+        style={reduced ? undefined : { y: nameY }}
+      >
+        <p className="hero-tags__item">
+          <span className="hero-tags__rule" aria-hidden="true" />
+          {site.role}
+        </p>
+        <p className="hero-tags__item">
+          <Globe aria-hidden="true" />
+          Based in the Philippines
+        </p>
+      </motion.div>
+
       <motion.div className="hero-portrait" style={portraitStyle} aria-hidden="true">
         <img className="hero-portrait__img" src={cutoutSrc} alt="" draggable={false} />
       </motion.div>
@@ -58,13 +75,12 @@ export function Hero() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.7, ease, delay: 0.7 }}
       >
-        <GlassButtonLink href="#work" variant="accent" contentClassName="flex items-center gap-2">
+        <GlassButtonLink href="#work" variant="accent" contentClassName="flex items-center gap-2.5">
+          <LayoutGrid className="h-5 w-5" aria-hidden="true" />
           View work
-          <ArrowDownRight className="h-4 w-4" aria-hidden="true" />
         </GlassButtonLink>
         <GlassButtonLink href="#contact" variant="ghost" contentClassName="flex items-center gap-2">
           Start a project
-          <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
         </GlassButtonLink>
       </motion.div>
     </section>

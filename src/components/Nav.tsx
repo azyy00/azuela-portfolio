@@ -4,7 +4,6 @@ import {
   House,
   Mail,
   Sparkles,
-  ArrowUpRight,
   Trophy,
   UserRound,
   type LucideIcon,
@@ -69,8 +68,8 @@ export function Nav() {
       </nav>
 
       <GlassButtonLink href="#contact" className="site-nav__hire" size="sm">
+        <Mail aria-hidden="true" />
         <span>Hire me</span>
-        <ArrowUpRight aria-hidden="true" />
       </GlassButtonLink>
 
       <nav className="site-nav__dock" aria-label="Quick navigation">
