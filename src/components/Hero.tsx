@@ -65,15 +65,16 @@ export function Hero() {
         ))}
       </motion.h1>
 
-      <motion.div className="hero-peek" style={portraitStyle} aria-hidden="true">
-        {mounted ? (
-          <Suspense fallback={null}>
-            <HeroPeekIcons active={inView} />
-          </Suspense>
-        ) : null}
-      </motion.div>
-
       <motion.div className="hero-portrait" style={portraitStyle} aria-hidden="true">
+        {/* The 3D logos live inside the portrait's box, behind the photo, so they
+            always share its size, parallax and fade. */}
+        <div className="hero-peek">
+          {mounted ? (
+            <Suspense fallback={null}>
+              <HeroPeekIcons active={inView} />
+            </Suspense>
+          ) : null}
+        </div>
         <img className="hero-portrait__img" src={cutoutSrc} alt="" draggable={false} />
       </motion.div>
 

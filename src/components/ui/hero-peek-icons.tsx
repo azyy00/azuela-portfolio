@@ -13,7 +13,7 @@ import videoApp from '../../assets/peek/video-app.webp'
 
 /**
  * Glossy 3D app-icon tiles peeking over the portrait's shoulders. The canvas
- * covers the same box as the portrait, so positions are fractions of that
+ * sits inside the portrait's box, behind the photo, so positions are fractions of that
  * box (x: 0 left → 1 right, y: 0 top → 1 bottom) and follow the shoulder line
  * at any size. Each tile rises from behind the shoulder, then idles.
  */
@@ -32,11 +32,11 @@ type Spot = {
 
 const SPOTS: Spot[] = [
   { id: 'js', src: javascript, body: '#ffffff', x: 0.14, y: 0.735, size: 0.09, tilt: [0.15, 0.5, 0.2] },
-  { id: 'ts', src: typescript, body: '#3178c6', x: 0.195, y: 0.7, size: 0.095, tilt: [0.1, 0.42, -0.12], m: [0.335, 0.715] },
-  { id: 'claude', src: claudeCode, body: '#000000', x: 0.252, y: 0.66, size: 0.105, tilt: [0.2, 0.35, 0.14], m: [0.385, 0.675] },
+  { id: 'ts', src: typescript, body: '#3178c6', x: 0.195, y: 0.7, size: 0.095, tilt: [0.1, 0.42, -0.12], m: [0.277, 0.615] },
+  { id: 'claude', src: claudeCode, body: '#000000', x: 0.252, y: 0.66, size: 0.105, tilt: [0.2, 0.35, 0.14], m: [0.345, 0.561] },
   { id: 'grok', src: grok, body: '#ffffff', x: 0.31, y: 0.625, size: 0.09, tilt: [0.25, 0.25, -0.1] },
-  { id: 'chatgpt', src: chatgpt, body: '#ffffff', x: 0.7, y: 0.63, size: 0.095, tilt: [0.2, -0.3, 0.1], m: [0.615, 0.675] },
-  { id: 'capcut', src: capcut, body: '#eeeff8', x: 0.765, y: 0.675, size: 0.105, tilt: [0.12, -0.38, -0.14], m: [0.665, 0.715] },
+  { id: 'chatgpt', src: chatgpt, body: '#ffffff', x: 0.7, y: 0.63, size: 0.095, tilt: [0.2, -0.3, 0.1], m: [0.655, 0.561] },
+  { id: 'capcut', src: capcut, body: '#eeeff8', x: 0.765, y: 0.675, size: 0.105, tilt: [0.12, -0.38, -0.14], m: [0.723, 0.615] },
   { id: 'video', src: videoApp, body: '#000000', x: 0.83, y: 0.72, size: 0.095, tilt: [0.15, -0.48, 0.16] },
 ]
 
@@ -68,7 +68,7 @@ function Peek({ spot, index, animate, mobile }: { spot: Spot; index: number; ani
   const start = useRef<number | null>(null)
 
   const [fx, fy] = mobile && spot.m ? spot.m : [spot.x, spot.y]
-  const size = spot.size * viewport.height * (mobile ? 0.8 : 1)
+  const size = spot.size * viewport.height * (mobile ? 1.08 : 1)
   const x = (fx - 0.5) * viewport.width
   const y = (0.5 - fy) * viewport.height
 
